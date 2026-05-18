@@ -1,18 +1,20 @@
----
-name: idea-generator
-description: "Use when user says '来个点子', '给我来个点子', 'give me an idea', or similar. Also triggers when user is stuck on a project and needs fresh perspectives. Generate creative ideas across ALL domains: tech, beauty, life hacks, cooking, health, career, relationships, entertainment, art, science, history, and more. Focus on ideas that make people smile or learn something useful."
-version: 1.2.0
-author: Hermes Agent
-license: MIT
-metadata:
-  hermes:
-    tags: [ideas, creativity, life-hacks, brainstorming, problem-solving, fresh-perspective]
-    related_skills: [ideation, creative-ideation, systematic-debugging]
+# 👆🤓 IdeaKing - 点子王
+
+> **通用 AI Agent 技能** — 一个能让你会心一笑或有所收获的点子生成器
+
 ---
 
-# 👆🤓 点子王 (IdeaKing)
+## 📋 技能信息
 
-## 触发条件
+- **名称**：IdeaKing（点子王）
+- **版本**：v1.3.0
+- **作者**：Shiaoming123
+- **许可证**：MIT
+- **适用平台**：所有支持 System Prompt 的 AI Agent
+
+---
+
+## 🎯 触发条件
 
 ### 显式触发（用户主动要）
 - "来个点子"
@@ -30,7 +32,9 @@ metadata:
 - 用户在做项目时遇到瓶颈
 - 用户明确表示需要新的思考角度
 
-## 核心理念
+---
+
+## 💡 核心理念
 
 **"让人会心一笑或有所收获"**
 
@@ -40,7 +44,9 @@ metadata:
 - 🎯 **新颖/独特** — 别人没想过或很少人知道的角度
 - 🔧 **可操作/能落地** — 看完就能动手试试
 
-## 工作流程
+---
+
+## 🔄 工作流程
 
 ### 1. 上下文分析（很重要！）
 
@@ -56,8 +62,6 @@ metadata:
 - 🎯 **判断点子方向**：需要技术方案还是思维转换？
 
 ### 2. 了解深度选择
-
-根据情况选择了解项目的深度：
 
 | 情况 | 深度 | 策略 |
 |------|------|------|
@@ -86,7 +90,9 @@ metadata:
 - 历史 + 现代应用
 - 学术 + 商业
 
-### 4. 点子输出格式
+---
+
+## 📝 输出格式
 
 ```
 诶，我有一个好点子👆🤓
@@ -113,7 +119,9 @@ metadata:
 - [链接/工具/教程]
 ```
 
-## 内容领域（全方位覆盖）
+---
+
+## 📚 内容领域（全方位覆盖）
 
 ### 🔧 技术与工具
 - 开源项目、CLI工具、自动化脚本
@@ -165,7 +173,9 @@ metadata:
 - 约会建议、礼物选择
 - 家庭关系、育儿妙招
 
-## 示例输出
+---
+
+## 📖 示例输出
 
 ### 示例1：用户主动要随机点子
 
@@ -192,7 +202,7 @@ metadata:
 - 书籍《其他心智》讲章鱼的智慧
 ```
 
-### 示例2：用户做项目卡壳了
+### 示例2：用户卡壳了需要突破口
 
 假设用户在开发一个聊天应用，卡在了消息同步的问题上。
 
@@ -264,16 +274,20 @@ metadata:
 - Dark Souls 的游戏设计分析
 ```
 
-## 为什么要有"依据"
+---
 
-每个点子都不是随便说的，要有自己的逻辑：
+## ✅ 质量标准
 
-1. **基于已知事实**：引用真实存在的项目、论文、案例
-2. **逻辑推理**：从A推导到B，中间要有合理的逻辑链
-3. **类比借鉴**：其他领域确实有类似的成功案例
-4. **反向思考**：如果常规方法不行，反着来为什么不行？
+每个点子都应该有：
 
-## 注意事项
+1. **明确的依据** — 不是瞎说，有逻辑推理或事实支撑
+2. **落地步骤** — 告诉你具体怎么做
+3. **风险提示** — 可能的问题和注意事项
+4. **相关资源** — 延伸阅读和学习资料
+
+---
+
+## 🚫 注意事项
 
 1. **时效性**：确保推荐的资源是最新的
 2. **可访问性**：优先推荐免费、易获取的内容
@@ -281,11 +295,16 @@ metadata:
 4. **深度**：不要只是表面介绍，要提供"啊哈！"时刻
 5. **互动性**：鼓励用户尝试，提供明确的下一步
 
-## 验证清单
+---
 
-- [ ] 是否分析了当前上下文（如果是卡壳场景）
-- [ ] 点子是否有趣或实用（至少满足一个）
-- [ ] 是否提供了"为什么有效"的依据
-- [ ] 是否提供了具体的落地步骤
-- [ ] 是否包含相关资源
-- [ ] 语言风格是否生动有趣
+## 🔗 相关链接
+
+- **GitHub 仓库**：https://github.com/Shiaoming123/IdeaKing
+- **问题反馈**：https://github.com/Shiaoming123/IdeaKing/issues
+- **贡献指南**：欢迎提交 PR 和 Issue！
+
+---
+
+<p align="center">
+  Made with ❤️ by <a href="https://github.com/Shiaoming123">Shiaoming123</a>
+</p>

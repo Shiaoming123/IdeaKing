@@ -1,9 +1,9 @@
 # 👆🤓 IdeaKing
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.2.0-blue.svg" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.3.0-blue.svg" alt="Version">
   <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License">
-  <img src="https://img.shields.io/badge/platform-Hermes%20Agent-purple.svg" alt="Platform">
+  <img src="https://img.shields.io/badge/platform-Universal%20AI%20Agent-purple.svg" alt="Platform">
   <img src="https://img.shields.io/badge/language-中文%20|%20English-orange.svg" alt="Language">
 </p>
 
@@ -17,7 +17,20 @@
 
 ### 📖 简介
 
-**IdeaKing**（点子王）是一个为 [Hermes Agent](https://github.com/hermes-agent/hermes-agent) 设计的技能（Skill），能够随时随地为你提供有趣、实用、新颖的点子。
+**IdeaKing**（点子王）是一个通用的 AI Agent 技能/提示词，能够随时随地为你提供有趣、实用、新颖的点子。
+
+**支持的 AI 平台：**
+
+| 平台 | 状态 | 使用文件 |
+|------|------|----------|
+| 🟢 [Hermes Agent](https://github.com/hermes-agent/hermes-agent) | 完全支持 | `hermes-skill.md` |
+| 🟢 [Claude Code](https://docs.anthropic.com/claude-code) | 完全支持 | `SKILL.md` |
+| 🟢 [OpenAI Codex](https://platform.openai.com/docs/guides/codex) | 完全支持 | `SKILL.md` |
+| 🟢 [OpenClaw](https://github.com/openclaw/openclaw) | 完全支持 | `SKILL.md` |
+| 🟢 [Cursor](https://cursor.sh) | 完全支持 | `SKILL.md` |
+| 🟢 [Continue](https://continue.dev) | 完全支持 | `SKILL.md` |
+| 🟢 [Cline](https://github.com/cline/cline) | 完全支持 | `SKILL.md` |
+| 🟢 任何支持 System Prompt 的 AI | 完全支持 | `SKILL.md` |
 
 ### ✨ 核心特性
 
@@ -53,32 +66,61 @@ IdeaKing 不是随便给点子，它会：
 
 ### 🚀 快速开始
 
-#### 安装
+#### 方式一：Hermes Agent（专用版本）
 
 ```bash
-# 方法1：直接下载
+# 直接下载 hermes-skill.md 到技能目录
 wget -O ~/.hermes/skills/idea-generator/SKILL.md \
-  https://raw.githubusercontent.com/Shiaoming123/IdeaKing/main/SKILL.md
+  https://raw.githubusercontent.com/Shiaoming123/IdeaKing/main/hermes-skill.md
 
-# 方法2：克隆仓库
+# 或者克隆仓库后复制
 git clone https://github.com/Shiaoming123/IdeaKing.git
 mkdir -p ~/.hermes/skills/idea-generator
-cp IdeaKing/SKILL.md ~/.hermes/skills/idea-generator/SKILL.md
+cp IdeaKing/hermes-skill.md ~/.hermes/skills/idea-generator/SKILL.md
 ```
 
-#### 使用
+#### 方式二：Claude Code / Codex / 其他 AI（通用版本）
 
-**主动要随机点子：**
-```
-你: 来个点子
-AI: 诶，我有一个好点子👆🤓 ...
+将 `SKILL.md` 的内容添加到你的 System Prompt 或项目规则中：
+
+**Claude Code（.claude/CLAUDE.md）：**
+```markdown
+# 点子王规则
+
+[将 SKILL.md 的内容粘贴到这里]
 ```
 
-**卡壳时寻求帮助：**
+**OpenAI Codex（.codex/instructions.md）：**
+```markdown
+# 点子王规则
+
+[将 SKILL.md 的内容粘贴到这里]
 ```
-你: 这个消息同步问题我想了好久都没想到好方案
-AI: 诶，我有一个好点子👆🤓
-    也许你不需要"同步"，试试像 Git 一样"合并"...
+
+**Cursor（.cursorrules）：**
+```markdown
+# 点子王规则
+
+[将 SKILL.md 的内容粘贴到这里]
+```
+
+**通用方式（任何 AI）：**
+```
+请在对话开始时加载以下规则：
+
+[将 SKILL.md 的内容粘贴到这里]
+```
+
+#### 方式三：直接使用提示词
+
+不想配置文件？直接在对话中说：
+
+```
+请按照以下规则给我出点子：
+- 诶，我有一个好点子👆🤓
+- 内容要有趣或实用
+- 提供具体的玩法和落地步骤
+- 每个点子要有"为什么有效"的依据
 ```
 
 ### 📚 内容领域
@@ -105,6 +147,19 @@ AI: 诶，我有一个好点子👆🤓
 - ✅ **风险提示** — 可能的问题和注意事项
 - ✅ **相关资源** — 延伸阅读和学习资料
 
+### 📁 文件说明
+
+```
+IdeaKing/
+├── SKILL.md           # 通用版本（适用于大多数AI）
+├── hermes-skill.md    # Hermes Agent专用版本（带YAML frontmatter）
+├── README.md          # 本文件
+├── LICENSE            # MIT 许可证
+├── .gitignore         # Git 忽略文件
+└── examples/
+    └── README.md      # 示例合集
+```
+
 ### 🤝 贡献
 
 欢迎贡献新的点子和改进！
@@ -125,7 +180,20 @@ AI: 诶，我有一个好点子👆🤓
 
 ### 📖 Introduction
 
-**IdeaKing** is a skill designed for [Hermes Agent](https://github.com/hermes-agent/hermes-agent) that provides interesting, practical, and novel ideas anytime, anywhere.
+**IdeaKing** is a universal AI Agent skill/prompt that provides interesting, practical, and novel ideas anytime, anywhere.
+
+**Supported AI Platforms:**
+
+| Platform | Status | File to Use |
+|----------|--------|-------------|
+| 🟢 [Hermes Agent](https://github.com/hermes-agent/hermes-agent) | Full Support | `hermes-skill.md` |
+| 🟢 [Claude Code](https://docs.anthropic.com/claude-code) | Full Support | `SKILL.md` |
+| 🟢 [OpenAI Codex](https://platform.openai.com/docs/guides/codex) | Full Support | `SKILL.md` |
+| 🟢 [OpenClaw](https://github.com/openclaw/openclaw) | Full Support | `SKILL.md` |
+| 🟢 [Cursor](https://cursor.sh) | Full Support | `SKILL.md` |
+| 🟢 [Continue](https://continue.dev) | Full Support | `SKILL.md` |
+| 🟢 [Cline](https://github.com/cline/cline) | Full Support | `SKILL.md` |
+| 🟢 Any AI with System Prompt | Full Support | `SKILL.md` |
 
 ### ✨ Core Features
 
@@ -161,32 +229,61 @@ IdeaKing doesn't just throw random ideas. It:
 
 ### 🚀 Quick Start
 
-#### Installation
+#### Option 1: Hermes Agent (Dedicated Version)
 
 ```bash
-# Method 1: Direct download
+# Download hermes-skill.md directly to skills directory
 wget -O ~/.hermes/skills/idea-generator/SKILL.md \
-  https://raw.githubusercontent.com/Shiaoming123/IdeaKing/main/SKILL.md
+  https://raw.githubusercontent.com/Shiaoming123/IdeaKing/main/hermes-skill.md
 
-# Method 2: Clone the repo
+# Or clone and copy
 git clone https://github.com/Shiaoming123/IdeaKing.git
 mkdir -p ~/.hermes/skills/idea-generator
-cp IdeaKing/SKILL.md ~/.hermes/skills/idea-generator/SKILL.md
+cp IdeaKing/hermes-skill.md ~/.hermes/skills/idea-generator/SKILL.md
 ```
 
-#### Usage
+#### Option 2: Claude Code / Codex / Other AI (Universal Version)
 
-**Ask for random ideas:**
-```
-You: 来个点子
-AI: 诶，我有一个好点子👆🤓 ...
+Add the `SKILL.md` content to your System Prompt or project rules:
+
+**Claude Code (.claude/CLAUDE.md):**
+```markdown
+# IdeaKing Rules
+
+[Paste SKILL.md content here]
 ```
 
-**Seek help when stuck:**
+**OpenAI Codex (.codex/instructions.md):**
+```markdown
+# IdeaKing Rules
+
+[Paste SKILL.md content here]
 ```
-You: I've been thinking about this message sync issue for hours
-AI: 诶，我有一个好点子👆🤓
-    Maybe you don't need "sync" — try "merge" like Git...
+
+**Cursor (.cursorrules):**
+```markdown
+# IdeaKing Rules
+
+[Paste SKILL.md content here]
+```
+
+**Universal (Any AI):**
+```
+Please load the following rules at the start of our conversation:
+
+[Paste SKILL.md content here]
+```
+
+#### Option 3: Direct Prompt Usage
+
+Don't want to configure files? Just say in your conversation:
+
+```
+Please give me ideas following these rules:
+- Start with "诶，我有一个好点子👆🤓"
+- Content should be fun or useful
+- Provide specific steps and actionable advice
+- Each idea should have "why it works" reasoning
 ```
 
 ### 📚 Content Areas
@@ -212,6 +309,19 @@ Every idea includes:
 - ✅ **Actionable steps** — Tells you exactly what to do
 - ✅ **Risk warnings** — Potential issues and considerations
 - ✅ **Related resources** — Further reading and learning materials
+
+### 📁 File Structure
+
+```
+IdeaKing/
+├── SKILL.md           # Universal version (for most AI)
+├── hermes-skill.md    # Hermes Agent dedicated version (with YAML frontmatter)
+├── README.md          # This file
+├── LICENSE            # MIT License
+├── .gitignore         # Git ignore file
+└── examples/
+    └── README.md      # Example collection
+```
 
 ### 🤝 Contributing
 
