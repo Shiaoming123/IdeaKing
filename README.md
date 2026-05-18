@@ -1,7 +1,7 @@
 # 👆🤓 IdeaKing
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.1.0-blue.svg" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.2.0-blue.svg" alt="Version">
   <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License">
   <img src="https://img.shields.io/badge/platform-Hermes%20Agent-purple.svg" alt="Platform">
   <img src="https://img.shields.io/badge/language-中文%20|%20English-orange.svg" alt="Language">
@@ -19,57 +19,67 @@
 
 **IdeaKing**（点子王）是一个为 [Hermes Agent](https://github.com/hermes-agent/hermes-agent) 设计的技能（Skill），能够随时随地为你提供有趣、实用、新颖的点子。
 
-无论你是想要：
-- 🔧 技术灵感
-- 💄 美妆技巧
-- 🏠 生活妙招
-- 🍳 美食食谱
-- 💪 健康建议
-- 📚 学习方法
-- 💼 职场攻略
-- 🎮 娱乐创意
-- 🧠 冷知识
-- 🤝 人际关系建议
+### ✨ 核心特性
 
-IdeaKing 都能给你一个让人眼前一亮的点子！
+#### 🎯 两种触发模式
+
+**1. 显式触发 — 主动要点子**
+- "来个点子"
+- "有什么好玩的"
+- "有什么冷知识"
+
+**2. 隐式触发 — 卡壳时自动介入**
+当检测到你卡壳时，IdeaKing 会主动提供新的思考角度：
+- 在同一问题上反复尝试多次未果
+- 说"想不到"、"没思路"、"卡住了"
+- 项目遇到瓶颈需要突破口
+
+#### 🧠 智能上下文分析
+
+IdeaKing 不是随便给点子，它会：
+
+1. **回顾对话上下文** — 了解你在做什么
+2. **评估问题复杂度** — 判断是技术问题还是思路问题
+3. **选择了解深度** — 该深入代码还是跳出框架思考
+4. **生成有针对性的点子** — 有依据、可落地
+
+#### 💡 点子类型
+
+| 类型 | 说明 | 示例 |
+|------|------|------|
+| 🔧 正经点子 | 技术方案、实用建议 | "用 CRDT 解决消息同步问题" |
+| 🤪 不正经点子 | 创意脑洞、逆向思维 | "把 Todo 应用做成魂系游戏" |
+| 🌍 跨界融合 | 借鉴其他领域 | "像 Git 一样管理消息" |
 
 ### 🚀 快速开始
 
 #### 安装
 
-将 `SKILL.md` 文件复制到你的 Hermes Agent 技能目录：
-
 ```bash
 # 方法1：直接下载
-wget -O ~/.hermes/skills/idea-generator/SKILL.md https://raw.githubusercontent.com/Shiaoming123/IdeaKing/main/SKILL.md
+wget -O ~/.hermes/skills/idea-generator/SKILL.md \
+  https://raw.githubusercontent.com/Shiaoming123/IdeaKing/main/SKILL.md
 
 # 方法2：克隆仓库
 git clone https://github.com/Shiaoming123/IdeaKing.git
+mkdir -p ~/.hermes/skills/idea-generator
 cp IdeaKing/SKILL.md ~/.hermes/skills/idea-generator/SKILL.md
 ```
 
 #### 使用
 
-在与 Hermes Agent 的对话中，使用以下触发词：
+**主动要随机点子：**
+```
+你: 来个点子
+AI: 诶，我有一个好点子👆🤓 ...
+```
 
-| 触发词 | 说明 |
-|--------|------|
-| `来个点子` | 随机获取一个点子 |
-| `给我来个点子` | 同上 |
-| `有什么好玩的` | 探索有趣的事物 |
-| `推荐个项目` | 获取项目推荐 |
-| `有什么冷知识` | 学习冷知识 |
-| `give me an idea` | 英文触发词 |
-| `what's interesting` | 英文触发词 |
-
-### 🎯 核心理念
-
-每个点子都应该满足以下至少一个标准：
-
-- 😄 **有趣/幽默** — 能让人会心一笑
-- 💡 **实用/有收获** — 学到新东西或解决实际问题
-- 🎯 **新颖/独特** — 别人没想过或很少人知道的角度
-- 🔧 **可操作/能落地** — 看完就能动手试试
+**卡壳时寻求帮助：**
+```
+你: 这个消息同步问题我想了好久都没想到好方案
+AI: 诶，我有一个好点子👆🤓
+    也许你不需要"同步"，试试像 Git 一样"合并"...
+```
 
 ### 📚 内容领域
 
@@ -86,30 +96,14 @@ cp IdeaKing/SKILL.md ~/.hermes/skills/idea-generator/SKILL.md
 | 🧠 冷知识与趣闻 | 科学冷知识、历史趣闻、语言起源、自然奇观 |
 | 🤝 人际关系 | 社交技巧、约会建议、家庭关系、育儿妙招 |
 
-### 📝 输出示例
+### 🎯 点子质量保证
 
-```
-诶，我有一个好点子👆🤓
+每个点子都有：
 
-## 🐙 章鱼有3个心脏，但游泳时会"心碎"
-
-你知道吗？章鱼是地球上最神奇的生物之一。它们有3个心脏，
-2个负责把血液泵到鳃，1个负责全身循环。但有趣的是，
-当章鱼游泳时，负责全身循环的那个心脏会停止跳动！
-
-### 🎯 这个点子可以怎么玩：
-- **知识社交**：下次聚会时讲这个冷知识，保证成为话题中心
-- **教育启蒙**：给小朋友讲这个，激发他们对海洋生物的兴趣
-- **创意写作**：以此为灵感写个科幻故事
-
-### 💡 冷知识/小贴士：
-- 章鱼的血液是蓝色的，因为含铜而不是铁
-- 章鱼有9个大脑！除了主脑，8个触手各有一个"副脑"
-
-### 🔗 相关资源：
-- 纪录片《我的章鱼老师》Netflix可看
-- 书籍《其他心智》讲章鱼的智慧
-```
+- ✅ **明确的依据** — 不是瞎说，有逻辑推理或事实支撑
+- ✅ **落地步骤** — 告诉你具体怎么做
+- ✅ **风险提示** — 可能的问题和注意事项
+- ✅ **相关资源** — 延伸阅读和学习资料
 
 ### 🤝 贡献
 
@@ -133,99 +127,91 @@ cp IdeaKing/SKILL.md ~/.hermes/skills/idea-generator/SKILL.md
 
 **IdeaKing** is a skill designed for [Hermes Agent](https://github.com/hermes-agent/hermes-agent) that provides interesting, practical, and novel ideas anytime, anywhere.
 
-Whether you're looking for:
-- 🔧 Technical inspiration
-- 💄 Beauty tips
-- 🏠 Life hacks
-- 🍳 Recipes
-- 💪 Health advice
-- 📚 Learning methods
-- 💼 Career strategies
-- 🎮 Entertainment ideas
-- 🧠 Fun facts
-- 🤝 Relationship advice
+### ✨ Core Features
 
-IdeaKing has got you covered with ideas that will make you smile or teach you something new!
+#### 🎯 Two Trigger Modes
+
+**1. Explicit Triggers — Ask for ideas**
+- "来个点子" (Give me an idea)
+- "有什么好玩的" (What's interesting)
+- "有什么冷知识" (Any fun facts)
+
+**2. Implicit Triggers — Auto-activate when you're stuck**
+IdeaKing detects when you're stuck and offers fresh perspectives:
+- Trying the same problem multiple times without success
+- Saying "I can't think of anything", "I'm stuck"
+- Project hitting a bottleneck
+
+#### 🧠 Smart Context Analysis
+
+IdeaKing doesn't just throw random ideas. It:
+
+1. **Reviews conversation context** — Understands what you're working on
+2. **Assesses problem complexity** — Technical issue or thinking issue?
+3. **Chooses analysis depth** — Dive into code or think outside the box?
+4. **Generates targeted ideas** — With reasoning and actionable steps
+
+#### 💡 Idea Types
+
+| Type | Description | Example |
+|------|-------------|---------|
+| 🔧 Serious Ideas | Technical solutions, practical advice | "Use CRDTs for message sync" |
+| 🤪 Silly Ideas | Creative brainstorming, reverse thinking | "Turn Todo app into Dark Souls" |
+| 🌍 Cross-domain | Borrowing from other fields | "Manage messages like Git" |
 
 ### 🚀 Quick Start
 
 #### Installation
 
-Copy the `SKILL.md` file to your Hermes Agent skills directory:
-
 ```bash
 # Method 1: Direct download
-wget -O ~/.hermes/skills/idea-generator/SKILL.md https://raw.githubusercontent.com/Shiaoming123/IdeaKing/main/SKILL.md
+wget -O ~/.hermes/skills/idea-generator/SKILL.md \
+  https://raw.githubusercontent.com/Shiaoming123/IdeaKing/main/SKILL.md
 
 # Method 2: Clone the repo
 git clone https://github.com/Shiaoming123/IdeaKing.git
+mkdir -p ~/.hermes/skills/idea-generator
 cp IdeaKing/SKILL.md ~/.hermes/skills/idea-generator/SKILL.md
 ```
 
 #### Usage
 
-Use these trigger phrases in your conversation with Hermes Agent:
+**Ask for random ideas:**
+```
+You: 来个点子
+AI: 诶，我有一个好点子👆🤓 ...
+```
 
-| Trigger | Description |
-|---------|-------------|
-| `来个点子` | Get a random idea |
-| `给我来个点子` | Same as above |
-| `有什么好玩的` | Explore interesting things |
-| `推荐个项目` | Get project recommendations |
-| `有什么冷知识` | Learn fun facts |
-| `give me an idea` | English trigger |
-| `what's interesting` | English trigger |
-
-### 🎯 Core Philosophy
-
-Every idea should meet at least one of these criteria:
-
-- 😄 **Fun/Humorous** — Makes you smile
-- 💡 **Practical/Useful** — Learn something new or solve a real problem
-- 🎯 **Novel/Unique** — An angle others haven't thought of
-- 🔧 **Actionable** — Something you can try right away
+**Seek help when stuck:**
+```
+You: I've been thinking about this message sync issue for hours
+AI: 诶，我有一个好点子👆🤓
+    Maybe you don't need "sync" — try "merge" like Git...
+```
 
 ### 📚 Content Areas
 
 | Area | Example Content |
 |------|-----------------|
-| 🔧 Tech & Tools | Open source projects, CLI tools, automation scripts, AI apps |
-| 💄 Beauty & Fashion | Budget alternatives, makeup tips, skincare facts, styling advice |
-| 🏠 Life Hacks | Storage tips, cleaning methods, money-saving strategies, travel tips |
-| 🍳 Food & Cooking | Easy recipes, kitchen tricks, food storage, culinary culture |
-| 💪 Health & Fitness | Office stretches, sleep improvement, fun exercises, diet tips |
-| 📚 Learning & Growth | Efficient study methods, memory techniques, knowledge management |
-| 💼 Career & Productivity | Time management, communication skills, side hustles, report templates |
-| 🎮 Entertainment & Creativity | DIY projects, game strategies, photography tips, creative gifts |
-| 🧠 Fun Facts & Trivia | Science facts, historical anecdotes, language origins, natural wonders |
-| 🤝 Relationships | Social skills, dating advice, family relationships, parenting tips |
+| 🔧 Tech & Tools | Open source projects, CLI tools, automation, AI apps |
+| 💄 Beauty & Fashion | Budget alternatives, makeup tips, skincare, styling |
+| 🏠 Life Hacks | Storage, cleaning, money-saving, travel tips |
+| 🍳 Food & Cooking | Easy recipes, kitchen tricks, food culture |
+| 💪 Health & Fitness | Office stretches, sleep, fun exercises, diet |
+| 📚 Learning & Growth | Study methods, memory, knowledge management |
+| 💼 Career & Productivity | Time management, communication, side hustles |
+| 🎮 Entertainment | DIY, games, photography, creative gifts |
+| 🧠 Fun Facts | Science, history, language, nature |
+| 🤝 Relationships | Social skills, dating, family, parenting |
 
-### 📝 Output Example
+### 🎯 Quality Guarantee
 
-```
-诶，我有一个好点子👆🤓
+Every idea includes:
 
-## 🐙 Octopuses have 3 hearts, but "break" one when swimming
-
-Did you know? Octopuses are one of Earth's most神奇 creatures. 
-They have 3 hearts - 2 pump blood to the gills, 1 circulates 
-it全身. But有趣的是, when an octopus swims, the heart 
-responsible for全身 circulation stops beating!
-
-### 🎯 How to play with this idea:
-- **Social knowledge**: Share this fun fact at your next party
-- **Education**: Tell kids about this to spark interest in marine life
-- **Creative writing**: Use it as inspiration for a sci-fi story
-
-### 💡 Fun facts:
-- Octopus blood is blue because it contains copper, not iron
-- Octopuses have 9 brains! Besides the main brain, each of the 
-  8 tentacles has its own "mini-brain"
-
-### 🔗 Related resources:
-- Documentary "My Octopus Teacher" on Netflix
-- Book "Other Minds" about octopus intelligence
-```
+- ✅ **Clear reasoning** — Not random, backed by logic or facts
+- ✅ **Actionable steps** — Tells you exactly what to do
+- ✅ **Risk warnings** — Potential issues and considerations
+- ✅ **Related resources** — Further reading and learning materials
 
 ### 🤝 Contributing
 
