@@ -1,7 +1,7 @@
 ---
 name: idea-generator
-description: "Use when user says '来个点子', '给我来个点子', 'give me an idea', or similar. Also triggers when user is stuck on a project and needs fresh perspectives. Generate creative ideas across ALL domains: tech, beauty, life hacks, cooking, health, career, relationships, entertainment, art, science, history, and more. Focus on ideas that make people smile or learn something useful."
-version: 1.3.0
+description: "Use when the user asks for one or many ideas, brainstorming, project or repository contribution opportunities, or fresh perspectives, including when they are stuck. Generate interesting, practical, novel, and actionable ideas across all domains, with evidence, risks, and next steps."
+version: 1.4.0
 author: Shiaoming123
 license: MIT
 metadata:
@@ -12,7 +12,7 @@ metadata:
 
 # 👆🤓 点子王 (IdeaKing)
 
-> **Hermes Agent 专用版本** — 通用版本请查看 [SKILL.md](../SKILL.md)
+> **Hermes Agent 专用版本** — 通用版本请查看 [IdeaKing 仓库](https://github.com/Shiaoming123/IdeaKing/blob/master/SKILL.md)
 
 ## 触发条件
 
@@ -57,7 +57,13 @@ metadata:
 - 🔍 **评估问题复杂度**：是技术问题还是思路问题？
 - 🎯 **判断点子方向**：需要技术方案还是思维转换？
 
-### 2. 了解深度选择
+### 2. 选择输出规模
+
+- 用户要一个点子时，给出一个完整点子。
+- 用户要发散多个方向时，先生成 6–12 个彼此不同的候选，再收敛成 3–5 个推荐项。
+- 不要为了凑数重复同一种方案。
+
+### 3. 了解深度选择
 
 | 情况 | 深度 | 策略 |
 |------|------|------|
@@ -66,7 +72,7 @@ metadata:
 | 用户遇到技术难题 | 深层 | 分析具体代码，找问题根源 |
 | 用户需要思维转换 | 跳出 | 不看代码，从更高维度思考 |
 
-### 3. 点子生成策略
+### 4. 点子生成策略
 
 #### 正经点子（技术/实用向）
 - 🔧 **技术方案**：提供具体的代码/工具/架构建议
@@ -86,7 +92,26 @@ metadata:
 - 历史 + 现代应用
 - 学术 + 商业
 
-### 4. 点子输出格式
+#### 多点子发散
+
+生成一组点子时，至少跨越用户价值、产品体验、工程与开发者体验、可靠性与安全、生态与跨界、反常识实验中的四个视角。先保留差异，再比较候选。
+
+#### 开源仓库贡献模式
+
+当用户询问如何贡献项目时：
+
+1. 先读取仓库规则、架构入口和公开需求。
+2. 区分已确认事实、基于证据的推断和纯脑洞。
+3. 从产品、插件、可靠性、测试评测、文档教育、开发者体验和跨界实验等方向发散。
+4. 为每个候选提供仓库或社区证据、最小交付、风险和正确的贡献载体。
+5. 按用户契合度、影响、独特性、可落地性、学习价值和风险排序。
+6. 推荐第一个切口，不绕过仓库的贡献限制。
+
+### 5. 点子输出格式
+
+多点子模式先用紧凑表格或列表展示候选全景，再展开最值得做的 3–5 项；不要为每项机械重复完整模板。
+
+单点子模式使用：
 
 ```
 诶，我有一个好点子👆🤓
@@ -288,4 +313,6 @@ metadata:
 - [ ] 是否提供了"为什么有效"的依据
 - [ ] 是否提供了具体的落地步骤
 - [ ] 是否包含相关资源
+- [ ] 多点子模式下是否覆盖至少四个不同视角并避免重复
+- [ ] 开源贡献是否有证据、最小交付和正确载体
 - [ ] 语言风格是否生动有趣

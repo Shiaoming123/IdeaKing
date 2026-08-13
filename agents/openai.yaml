@@ -1,0 +1,4 @@
+interface:
+  display_name: "IdeaKing 点子王"
+  short_description: "从上下文和证据出发，发散、比较并落地一个或多个新点子"
+  default_prompt: "Use $idea-king to generate and rank several evidence-backed contribution ideas for this project."
